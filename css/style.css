@@ -1,0 +1,457 @@
+/* ============================================
+   e-Passeport Tracker — Feuille de style
+   Couleurs : Vert #1a6b2a | Jaune #f5c518 | Rouge #c0392b
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&family=Open+Sans:wght@400;600&display=swap');
+
+/* ===== VARIABLES CSS ===== */
+:root {
+  --vert:      #1a6b2a;
+  --vert-clair:#2ecc71;
+  --jaune:     #f5c518;
+  --rouge:     #c0392b;
+  --sombre:    #0d1f12;
+  --gris-bg:   #f4f6f8;
+  --blanc:     #ffffff;
+  --texte:     #2c3e50;
+  --texte-clair:#6c757d;
+  --bordure:   #dee2e6;
+  --code-bg:   #1e2d1f;
+  --code-texte:#a8d5b5;
+}
+
+/* ===== RESET & BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  padding-top: 68px;
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--gris-bg);
+  color: var(--texte);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: var(--sombre);
+}
+
+a { color: var(--vert); }
+a:hover { color: var(--rouge); text-decoration: none; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: linear-gradient(135deg, var(--sombre) 0%, var(--vert) 100%);
+  border: none;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  min-height: 68px;
+}
+.navbar-brand {
+  padding: 10px 15px;
+}
+.navbar-brand img {
+  height: 46px;
+  width: auto;
+}
+.navbar-nav > li > a {
+  color: rgba(255,255,255,0.88) !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding: 24px 16px;
+  transition: color 0.2s, background 0.2s;
+}
+.navbar-nav > li > a:hover,
+.navbar-nav > li.active > a {
+  color: var(--jaune) !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+.navbar-nav > li.active > a {
+  border-bottom: 3px solid var(--jaune);
+}
+
+/* ===== HERO (index.html) ===== */
+.hero-section {
+  background: linear-gradient(160deg, var(--sombre) 0%, #1a4a27 60%, var(--vert) 100%);
+  color: white;
+  padding: 90px 0 70px;
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: rgba(245,197,24,0.08);
+  pointer-events: none;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(192,57,43,0.07);
+  pointer-events: none;
+}
+.hero-logo {
+  width: 140px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4));
+}
+.hero-section h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 46px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.hero-section h1 span { color: var(--jaune); }
+.hero-section .lead {
+  font-size: 18px;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 36px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.badge-hero {
+  display: inline-block;
+  background: rgba(245,197,24,0.2);
+  border: 1px solid var(--jaune);
+  color: var(--jaune);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* ===== BANDE COULEURS CONGO ===== */
+.bande-congo {
+  height: 5px;
+  background: linear-gradient(to right, var(--vert) 33.3%, var(--jaune) 33.3%, var(--jaune) 66.6%, var(--rouge) 66.6%);
+}
+
+/* ===== BOUTONS ===== */
+.btn-vert {
+  background-color: var(--vert);
+  color: white;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-vert:hover {
+  background-color: #145220;
+  color: white;
+  transform: translateY(-1px);
+}
+.btn-contour {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.5);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  padding: 11px 26px;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-left: 12px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-contour:hover {
+  border-color: var(--jaune);
+  color: var(--jaune);
+}
+
+/* ===== SECTION PRINCIPALE ===== */
+.section-content {
+  margin-top: 48px;
+  margin-bottom: 70px;
+}
+.section-content h2 {
+  font-size: 22px;
+  border-left: 4px solid var(--vert);
+  padding-left: 14px;
+  margin-top: 48px;
+  margin-bottom: 20px;
+  color: var(--sombre);
+}
+.section-content h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.section-content p { margin-bottom: 14px; }
+
+/* ===== CARDS ACTEURS ===== */
+.card-acteur {
+  background: var(--blanc);
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  padding: 28px 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;
+}
+.card-acteur:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.card-acteur .icone {
+  font-size: 36px;
+  margin-bottom: 14px;
+  display: block;
+}
+.card-acteur h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+  font-family: 'Montserrat', sans-serif;
+}
+.card-acteur.vert  { border-top: 4px solid var(--vert); }
+.card-acteur.jaune { border-top: 4px solid var(--jaune); }
+.card-acteur.rouge { border-top: 4px solid var(--rouge); }
+
+/* ===== ÉTAPES TIMELINE ===== */
+.etape-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  background: var(--blanc);
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid var(--bordure);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.etape-numero {
+  background: var(--vert);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 18px;
+  box-shadow: 0 3px 8px rgba(26,107,42,0.35);
+}
+.etape-contenu h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  font-family: 'Montserrat', sans-serif;
+}
+.etape-contenu p { margin: 0; font-size: 14px; color: var(--texte-clair); }
+
+.badge-statut {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  margin-top: 8px;
+}
+.statut-gris   { background: #e9ecef; color: #495057; }
+.statut-jaune  { background: #fff3cd; color: #856404; }
+.statut-bleu   { background: #cfe2ff; color: #084298; }
+.statut-vert   { background: #d1e7dd; color: #0a3622; }
+
+/* ===== BLOCS CODE ===== */
+pre {
+  background-color: var(--code-bg);
+  color: var(--code-texte);
+  padding: 20px;
+  border-radius: 8px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+  overflow-x: auto;
+  border-left: 4px solid var(--vert);
+  margin: 16px 0;
+}
+code {
+  font-family: 'Source Code Pro', monospace;
+  background-color: #e8f5e9;
+  color: #1a6b2a;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 87%;
+}
+pre code {
+  background: none;
+  color: var(--code-texte);
+  padding: 0;
+}
+
+/* ===== ALERTES CUSTOM ===== */
+.alerte-info {
+  background: #e8f4fd;
+  border-left: 4px solid #3498db;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.alerte-warning {
+  background: #fffbea;
+  border-left: 4px solid var(--jaune);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.alerte-success {
+  background: #eafaf1;
+  border-left: 4px solid var(--vert);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.alerte-danger {
+  background: #fdf0ef;
+  border-left: 4px solid var(--rouge);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+/* ===== MENU LATÉRAL ===== */
+.sidebar-menu {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 20px;
+  position: sticky;
+  top: 80px;
+}
+.sidebar-menu h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--texte-clair);
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.sidebar-menu .nav-pills > li > a {
+  color: var(--texte);
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.sidebar-menu .nav-pills > li > a:hover {
+  background: #e8f5e9;
+  color: var(--vert);
+}
+.sidebar-menu .nav-pills > li.active > a {
+  background: var(--vert);
+  color: white;
+}
+
+/* ===== FIL D'ARIANE ===== */
+.breadcrumb {
+  background: transparent;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.breadcrumb > .active { color: var(--texte-clair); }
+
+/* ===== TABLEAU ===== */
+.table thead tr th {
+  background: var(--vert);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  border: none;
+}
+.table-bordered { border-radius: 8px; overflow: hidden; }
+.table tbody tr:hover { background: #f0f9f3; }
+
+/* ===== NAVIGATION PAGES ===== */
+.nav-pages {
+  border-top: 1px solid var(--bordure);
+  padding-top: 32px;
+  margin-top: 48px;
+  display: flex;
+  justify-content: space-between;
+}
+.nav-pages a {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--vert);
+  color: var(--vert);
+  transition: all 0.2s;
+}
+.nav-pages a:hover {
+  background: var(--vert);
+  color: white;
+}
+.nav-pages a.suivant {
+  background: var(--vert);
+  color: white;
+}
+.nav-pages a.suivant:hover {
+  background: #145220;
+}
+
+/* ===== FOOTER ===== */
+.footer-section {
+  background: var(--sombre);
+  color: rgba(255,255,255,0.6);
+  padding: 36px 0 28px;
+  font-size: 14px;
+}
+.footer-section img {
+  height: 50px;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+.footer-section .footer-titre {
+  color: rgba(255,255,255,0.9);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.footer-section a { color: var(--jaune); }
+.footer-section a:hover { color: var(--vert-clair); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 20px;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIF ===== */
+@media (max-width: 768px) {
+  .hero-section h1 { font-size: 30px; }
+  .hero-section { padding: 60px 0 50px; }
+  .btn-contour { margin-left: 0; margin-top: 10px; }
+  .sidebar-menu { display: none; }
+}
