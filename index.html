@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>e-Passeport Tracker — Documentation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed"
+          data-toggle="collapse" data-target="#nav-menu">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="e-Passeport Tracker">
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="nav-menu">
+        <ul class="nav navbar-nav navbar-right">
+          <li class="active"><a href="index.html">Accueil</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="utilisation.html">Utilisation</a></li>
+          <li><a href="contribution.html">Contribution</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <div class="hero-section">
+    <div class="container text-center">
+      <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="Logo e-Passeport Tracker" class="hero-logo">
+      <div class="badge-hero">Documentation Officielle V1.0</div>
+      <h1>e-Passeport <span>Tracker</span></h1>
+      <p class="lead">
+        Une plateforme web innovante qui digitalise la chaîne de traitement de fabrication du passeport
+        congolais. Chaque étape est tracée, chaque dossier est sécurisé.
+      </p>
+      <a href="telechargement.html" class="btn btn-vert">
+        &#11015; Télécharger le projet (.zip)
+      </a>
+      <a href="installation.html" class="btn btn-contour">
+        Démarrage rapide &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Bande drapeau Congo -->
+  <div class="bande-congo"></div>
+
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <div class="container section-content">
+
+    <!-- Présentation -->
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2 text-center">
+        <h2 style="border:none; padding:0; text-align:center; font-size:26px;">
+          Qu'est-ce que e-Passeport Tracker ?
+        </h2>
+        <p style="font-size:16px; color:#555; margin-top:16px;">
+          e-Passeport Tracker crée un <strong>"jumeau numérique"</strong> du dossier physique.
+          Chaque fois qu'un agent scanne le QR Code agrafé au dossier du récipissé, le statut
+          est mis à jour en temps réel. Le citoyen suit l'avancement comme un colis
+          de livraison &mdash; sans appel, sans déplacement inutile.
+        </p>
+      </div>
+    </div>
+
+    <!-- Les 3 acteurs -->
+    <h2>Les trois espaces essentiels du systeme </h2><br>
+    <div class="row">
+
+      <div class="col-md-4">
+        <div class="card-acteur vert">
+          <span class="icone">&#128100;</span>
+          <h3>Portail Citoyen</h3>
+          <p>
+            Accessible depuis un navigateur sur ordinateur ou un téléphone. Le citoyen
+            entre son numéro de récépissé et sa date de naissance pour
+            voir l'état exact de son dossier, ety cela à tout moment.
+          </p>
+          <a href="utilisation.html#citoyen">En savoir plus &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-acteur jaune">
+          <span class="icone">&#128187;</span>
+          <h3>Interface Agent</h3>
+          <p>
+            Utilisée par les guichetiers, la police de vérification d'identité, le service de
+            signature et l'imprimerie. Chaque agent a des droits
+            strictement limité selon son role.
+          </p>
+          <a href="utilisation.html#agent">En savoir plus &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-acteur rouge">
+          <span class="icone">&#128202;</span>
+          <h3>Tableau de Bord Admin</h3>
+          <p>
+            Vue panoramique pour la hiérarchie : dossiers bloqués,
+            temps de traitement, détection des
+            goulets d'étranglement et des anomalies de la plateforme.
+          </p>
+          <a href="utilisation.html#admin">En savoir plus &rarr;</a>
+        </div>
+      </div>
+
+    </div><!-- fin row acteurs -->
+
+    <!-- Guide démarrage rapide -->
+    <h2>Guide de démarrage rapide</h2>
+    <div class="alerte-info">
+      <strong>Prérequis :</strong> PHP 8.1+, PostgreSQL 14+, Composer 2+,
+      un navigateur moderne (Chrome ou Firefox recommandé).
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <ol>
+          <li>Téléchargez l'archive du projet ci-dessus</li><br>
+          <li>Décompressez dans votre dossier de travail</li><br>
+          <li>Configurez le fichier <code>.env</code> avec vos infos de base de données</li><br>
+          <li>Exécutez <code>composer install</code> dans le terminal</li><br>
+          <li>Exécutez <code>php artisan migrate</code> pour créer les tables</li><br>
+          <li>Lancez <code>php artisan serve</code></li><br>
+          <li>Ouvrez <code>http://localhost:8000</code> dans votre navigateur</li><br>
+        </ol>
+
+      </div>
+      <div class="col-md-6">
+        <pre> 1. Décompresser
+unzip epasseport.zip
+
+ 2. Installer les dépendances
+composer install
+
+ 3. Configurer la base de données 
+ (Editez .env avec vos infos PostgreSQL)
+
+ 4. Créer les tables
+php artisan migrate
+
+ 5. Lancer le serveur
+php artisan serve</pre>
+      </div>
+    </div>
+
+    <!-- Technologie utilisée -->
+    <h2>Technologies utilisées</h2>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Couche</th>
+          <th>Technologie</th>
+          <th>Rôle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Backend</strong></td>
+          <td>Laravel (PHP 8+)</td>
+          <td>Logique métier, API, workflow de validation( systeme de verification d'étapes)</td>
+        </tr>
+        <tr>
+          <td><strong>Base de données</strong></td>
+          <td>PostgreSQL</td>
+          <td>Stockage des dossiers, historique horodaté</td>
+        </tr>
+        <tr>
+          <td><strong>Frontend</strong></td>
+          <td>HTML / CSS / Bootstrap / JavaScript</td>
+          <td>Interfaces citoyen, agent et admin</td>
+        </tr>
+        <tr>
+          <td><strong>QR Code</strong></td>
+          <td>Librairie PHP (endroid/qr-code)</td>
+          <td>Génération et scan des codes dossiers</td>
+        </tr>
+        <tr>
+          <td><strong>SMS</strong></td>
+          <td>API fournisseur SMS local</td>
+          <td>Notifications automatiques au citoyen</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div><!-- fin container -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" width="50" height="100" alt="e-Passeport Tracker"><br>
+          <p>
+            Plateforme de traçabilité du passeport congolais.<br>
+            <em>Chaque étape compte, chaque dossier est tracé.</em>
+          </p>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Documentation</p>
+          <ul style="list-style:none; padding:0;">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="installation.html">Installation</a></li>
+            <li><a href="utilisation.html">Utilisation</a></li>
+            <li><a href="contribution.html">Contribution</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Téléchargements</p>
+          <ul style="list-style:none; padding:0;">
+            <li>
+              <a href="telechargement.html">
+
+                &#11015; Code source complet (.zip)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 e-Passeport Tracker &mdash;
+        <i>AJOGE ENTREPRISE</i> &mdash; Projet  Licence 1 Analyse
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

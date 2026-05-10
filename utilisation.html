@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilisation — e-Passeport Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed"
+          data-toggle="collapse" data-target="#nav-menu">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="e-Passeport Tracker">
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="nav-menu">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li class="active"><a href="utilisation.html">Utilisation</a></li>
+          <li><a href="contribution.html">Contribution</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bande-congo"></div>
+
+  <div class="container section-content">
+
+    <!-- Fil d'ariane -->
+    <ol class="breadcrumb">
+      <li><a href="index.html">Accueil</a></li>
+      <li class="active">Utilisation</li>
+    </ol>
+
+    <div class="row">
+
+      <!-- ===== SIDEBAR ===== -->
+      <div class="col-md-3">
+        <div class="sidebar-menu">
+          <h4>Sur cette page</h4>
+          <ul class="nav nav-pills nav-stacked">
+            <li class="active"><a href="#parcours">Parcours d'un dossier</a></li>
+            <li><a href="#citoyen">Portail Citoyen</a></li>
+            <li><a href="#agent">Interface Agent</a></li>
+            <li><a href="#admin">Tableau de Bord Admin</a></li>
+            <li><a href="#anticorruption">Anti-corruption</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== CONTENU ===== -->
+      <div class="col-md-9">
+
+        <h1>&#128196; Utilisation</h1>
+        <p style="color:#666; font-size:16px; margin-bottom:30px;">
+          Ce guide décrit le fonctionnement complet d'e-Passeport Tracker,
+          de l'enregistrement d'un dossier jusqu'au retrait du passeport.
+        </p>
+
+        <!-- SECTION : PARCOURS D'UN DOSSIER -->
+        <h2 id="parcours">Le parcours complet d'un dossier</h2>
+        <p>
+          Chaque dossier suit un workflow strict de 4 étapes.
+          Aucune étape ne peut être sautée. Voici le tableau récapitulatif :
+        </p>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Étape</th>
+              <th>Acteur</th>
+              <th>Action</th>
+              <th>Statut généré</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0 — Dépôt</strong></td>
+              <td>Agent guichet</td>
+              <td>Saisie des infos + impression QR Code</td>
+              <td>
+                <span class="badge-statut statut-gris">
+                  Dossier enregistré
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>1 — Vérification Police</strong></td>
+              <td>Agent de police</td>
+              <td>Scan QR Code + validation</td>
+              <td>
+                <span class="badge-statut statut-jaune">
+                  En attente de signature
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2 — Signature</strong></td>
+              <td>Assistant du Préfet</td>
+              <td>Scan QR Code + confirmation signature</td>
+              <td>
+                <span class="badge-statut statut-bleu">
+                  En cours d'impression
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3 — Impression &amp; Retrait</strong></td>
+              <td>Agent imprimerie</td>
+              <td>Scan QR Code + mise à disposition</td>
+              <td>
+                <span class="badge-statut statut-vert">
+                  &#10003; Prêt au retrait
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- ÉTAPES DÉTAILLÉES -->
+        <h2 style="margin-top:36px;">Détail des étapes</h2>
+
+        <div class="etape-item">
+          <div class="etape-numero">0</div>
+          <div class="etape-contenu">
+            <h4>Dépôt Initial au Guichet</h4>
+            <p>
+              L'agent saisit les informations du citoyen dans le formulaire.
+              Le système génère un numéro de dossier unique et un QR Code
+              qui est immédiatement imprimé et agrafé à la chemise physique.
+              Le citoyen reçoit son récépissé avec l'URL du portail.
+            </p>
+            <span class="badge-statut statut-gris">Dossier enregistré</span>
+          </div>
+        </div>
+
+        <div class="etape-item">
+          <div class="etape-numero">1</div>
+          <div class="etape-contenu">
+            <h4>Vérification par la Police de l'Air et des Frontières</h4>
+            <p>
+              L'agent de police effectue ses vérifications d'usage sur le dossier
+              physique. Il scanne ensuite le QR Code et clique sur
+              <em>"Vérification OK — Transmettre à la Signature"</em>.
+              Une notification SMS est envoyée automatiquement au citoyen.
+            </p>
+            <span class="badge-statut statut-jaune">En attente de signature</span>
+          </div>
+        </div>
+
+        <div class="etape-item">
+          <div class="etape-numero">2</div>
+          <div class="etape-contenu">
+            <h4>Signature du Préfet (ou autorité compétente)</h4>
+            <p>
+              Lorsque l'autorité signe la liasse physique, son assistant scanne
+              le QR Code et clique sur <em>"Dossier Signé — Transmettre à l'Impression"</em>.
+              Le citoyen voit en temps réel : <em>"Votre passeport est en cours
+              de personnalisation à l'imprimerie."</em>
+            </p>
+            <span class="badge-statut statut-bleu">En cours d'impression</span>
+          </div>
+        </div>
+
+        <div class="etape-item">
+          <div class="etape-numero">3</div>
+          <div class="etape-contenu">
+            <h4>Impression et Mise à Disposition</h4>
+            <p>
+              L'agent de l'imprimerie scanne le QR Code une dernière fois et
+              clique sur <em>"Passeport disponible — Prêt pour Retrait"</em>.
+              Un SMS final est envoyé : <em>"M. X, votre passeport est disponible.
+              Présentez-vous avec votre récépissé."</em>
+            </p>
+            <span class="badge-statut statut-vert">&#10003; Prêt au retrait</span>
+          </div>
+        </div>
+
+        <!-- PORTAIL CITOYEN -->
+        <h2 id="citoyen">&#128100; Utilisation du Portail Citoyen</h2>
+        <p>
+          Le portail citoyen est accessible sans création de compte.
+          Il suffit de deux informations pour consulter un dossier.
+        </p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Comment consulter son dossier ?</h4>
+            <ol>
+              <li>
+                Rendez-vous sur
+                <code>http://localhost:8000/citoyen</code>
+              </li>
+              <li>
+                Entrez votre <strong>numéro de récépissé</strong>
+                (ex: <code>EP-2025-00142</code>)
+              </li>
+              <li>
+                Entrez votre <strong>date de naissance</strong>
+                (vérification de sécurité)
+              </li>
+              <li>Cliquez sur <strong>Rechercher</strong></li>
+            </ol>
+          </div>
+          <div class="col-md-6">
+            <div class="alerte-info">
+              <strong>Exemple de message affiché :</strong><br><br>
+              <em>"Votre dossier a bien été enregistré au Centre
+              de Brazzaville le 15 octobre 2025.
+              Prochaine étape : Vérification par la Police de
+              l'Air et des Frontières."</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERFACE AGENT -->
+        <h2 id="agent">&#128187; Interface Agent</h2>
+
+        <div class="alerte-danger">
+          <strong>&#128274; Sécurité :</strong> Chaque agent ne peut valider
+          que l'étape qui lui est assignée. Un guichetier ne peut PAS valider
+          l'étape "Signature du Préfet". Toute tentative est bloquée par le système et signalé à la hiérarchie.
+        </div>
+
+        <h4 style="margin-top:20px;">Connexion</h4>
+        <pre><code># URL de connexion
+http://localhost:8000/agent/login
+
+# Identifiants par type d'agent :
+# Guichetier     : guichet@epasseport.cg
+# Police PAF     : police@epasseport.cg
+# Signataire     : signature@epasseport.cg
+# Imprimerie     : impression@epasseport.cg</code></pre>
+
+        <h4>Valider une étape</h4>
+        <ol>
+          <li>Connectez-vous avec vos identifiants</li>
+          <li>
+            Scannez le QR Code du dossier physique avec
+            votre lecteur ou la caméra de la tablette
+          </li>
+          <li>
+            Vérifiez les informations affichées à l'écran
+            (nom, prénom, étape courante)
+          </li>
+          <li>
+            Cliquez sur le bouton d'action :
+            <code>"Vérification OK — Transmettre"</code>
+          </li>
+        </ol>
+
+        <!-- ADMIN -->
+        <h2 id="admin">&#128202; Tableau de Bord Admin</h2>
+        <p>
+          Accessible uniquement par la hiérarchie, le tableau de bord
+          offre une vue panoramique du système.
+        </p>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Fonctionnalité</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dossiers bloqués</strong></td>
+              <td>
+                Liste des dossiers qui n'ont pas bougé depuis plus
+                de X jours &mdash; signal d'alerte immédiat.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Temps de traitement</strong></td>
+              <td>
+                Temps moyen par étape et par centre.
+                Permet d'identifier les goulets d'étranglement.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Statistiques par agent</strong></td>
+              <td>
+                Nombre de dossiers traités par agent, avec horodatage
+                de chaque action. Traçabilité totale.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Détection d'anomalies</strong></td>
+              <td>
+                Alertes automatiques si un temps de traitement est
+                anormalement court (traitement de faveur potentiel).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- ANTI-CORRUPTION -->
+        <h2 id="anticorruption">&#128737; Mécanismes Anti-Corruption</h2>
+
+        <div class="alerte-warning">
+          <strong>Innovation clé du projet :</strong> e-Passeport Tracker
+          n'est pas seulement un outil de suivi, c'est un instrument
+          de lutte contre les dérives administratives.
+        </div>
+
+        <ul style="margin-top:16px; line-height:2;">
+          <li>
+            <strong>Horodatage incontournable :</strong>
+            Chaque scan est horodaté à la seconde près et associé
+            à l'identifiant de l'agent. Il est impossible de modifier
+            un historique.
+          </li>
+          <li>
+            <strong>Workflow strict :</strong>
+            Tenter de passer un dossier directement de l'étape 1 à
+            l'étape 3 affichera :
+            <code>"Erreur : action impossible. Étape précédente non validée."</code>
+          </li>
+          <li>
+            <strong>Délai théorique vs réel :</strong>
+            Un temps de traitement anormalement court génère un
+            "flag" visible par le superviseur.
+          </li>
+        </ul>
+
+        <!-- Navigation -->
+        <div class="nav-pages">
+          <a href="installation.html">&larr; Installation</a>
+          <a href="contribution.html" class="suivant">Contribution &rarr;</a>
+        </div>
+
+      </div><!-- fin col-md-9 -->
+    </div><!-- fin row -->
+  </div><!-- fin container -->
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="e-Passeport Tracker"><br>
+          <p><em>Chaque étape compte, chaque dossier est tracé.</em></p>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Documentation</p>
+          <ul style="list-style:none; padding:0;">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="installation.html">Installation</a></li>
+            <li><a href="utilisation.html">Utilisation</a></li>
+            <li><a href="contribution.html">Contribution</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Téléchargements</p>
+          <ul style="list-style:none; padding:0;">
+            <li><a href="telechargement.html">&#11015; Code source (.zip)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 e-Passeport Tracker &mdash;
+        <i>AJOGE ENTREPRISE</i> &mdash; Projet  Licence 1 Analyse
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

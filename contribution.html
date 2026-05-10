@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribution — e-Passeport Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed"
+          data-toggle="collapse" data-target="#nav-menu">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="e-Passeport Tracker">
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="nav-menu">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="utilisation.html">Utilisation</a></li>
+          <li class="active"><a href="contribution.html">Contribution</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bande-congo"></div>
+
+  <div class="container section-content">
+
+    <!-- Fil d'ariane -->
+    <ol class="breadcrumb">
+      <li><a href="index.html">Accueil</a></li>
+      <li class="active">Contribution</li>
+    </ol>
+
+    <div class="row">
+
+      <!-- ===== SIDEBAR ===== -->
+      <div class="col-md-3">
+        <div class="sidebar-menu">
+          <h4>Sur cette page</h4>
+          <ul class="nav nav-pills nav-stacked">
+            <li class="active"><a href="#structure">Structure du projet</a></li>
+            <li><a href="#base-donnees">Base de données</a></li>
+            <li><a href="#signaler-bug">Signaler un bug</a></li>
+            <li><a href="#ameliorations">Améliorations prévues</a></li>
+            <li><a href="#telechargement">Téléchargement</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== CONTENU ===== -->
+      <div class="col-md-9">
+
+        <h1>&#129309;Contribution </h1>
+        <p style="color:#666; font-size:16px; margin-bottom:30px;">
+          Cette page présente la structure interne du projet
+          pour faciliter sa compréhension, sa maintenance et son évolution.
+        </p>
+
+        <!-- STRUCTURE DU PROJET -->
+        <h2 id="structure">Structure du code source</h2>
+        <p>
+          Le projet suit l'architecture standard de Laravel (MVC).
+          Voici l'organisation des dossiers principaux :
+        </p>
+
+        <pre><code>epasseport/
+│
+├── app/
+│   ├── Models/
+│   │   ├── Citoyen.php           ← Modèle citoyen
+│   │   ├── Dossier.php           ← Modèle dossier (QR Code, statut)
+│   │   ├── Etape.php             ← Modèle étapes du workflow
+│   │   ├── HistoriqueStatut.php  ← Journal horodaté des actions
+│   │   └── Agent.php             ← Modèle agent (login, rôle)
+│   │
+│   └── Http/Controllers/
+│       ├── CitoyenController.php   ← Recherche de dossier
+│       ├── AgentController.php     ← Scan + validation d'étape
+│       └── AdminController.php     ← Statistiques, alertes
+│
+├── resources/views/
+│   ├── citoyen/
+│   │   └── index.blade.php       ← Interface portail citoyen
+│   ├── agent/
+│   │   ├── login.blade.php       ← Connexion agent
+│   │   └── dashboard.blade.php   ← Interface de scan
+│   └── admin/
+│       └── dashboard.blade.php   ← Tableau de bord superviseur
+│
+├── database/
+│   └── migrations/               ← Création des tables PostgreSQL
+│
+├── routes/
+│   └── web.php                   ← Définition de toutes les routes
+│
+├── public/                       ← Fichiers accessibles (CSS, images)
+├── .env                          ← Configuration (BDD, SMS...)
+└── composer.json                 ← Dépendances PHP</code></pre>
+
+        <table class="table table-bordered" style="margin-top:20px;">
+          <thead>
+            <tr>
+              <th>Dossier / Fichier</th>
+              <th>Rôle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>app/Models/</code></td>
+              <td>
+                Représentation des tables de la base de données.
+                Chaque modèle correspond à une entité du système.
+              </td>
+            </tr>
+            <tr>
+              <td><code>app/Http/Controllers/</code></td>
+              <td>
+                Logique métier : traitement des requêtes,
+                validation du workflow, envoi de SMS.
+              </td>
+            </tr>
+            <tr>
+              <td><code>resources/views/</code></td>
+              <td>
+                Interfaces HTML/CSS (templates Blade) pour les
+                trois espaces : citoyen, agent, admin.
+              </td>
+            </tr>
+            <tr>
+              <td><code>database/migrations/</code></td>
+              <td>
+                Scripts de création des tables PostgreSQL.
+                Exécutés via <code>php artisan migrate</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>routes/web.php</code></td>
+              <td>
+                Définit toutes les URLs du projet et les associe
+                à leurs contrôleurs respectifs.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- BASE DE DONNÉES -->
+        <h2 id="base-donnees">Schéma de la base de données</h2>
+        <p>
+          Le projet utilise <strong>5 tables principales</strong>
+          dans PostgreSQL :
+        </p>
+
+        <pre><code>-- Table : citoyens
+citoyens (
+  id               SERIAL PRIMARY KEY,
+  nom              VARCHAR(100),
+  prenom           VARCHAR(100),
+  date_naissance   DATE,
+  telephone        VARCHAR(20)
+)
+
+-- Table : dossiers
+dossiers (
+  id               SERIAL PRIMARY KEY,
+  numero_dossier   VARCHAR(30) UNIQUE,  -- ex: EP-2025-00142
+  qr_code_hash     VARCHAR(100) UNIQUE, -- token sécurisé
+  etat_actuel      INT REFERENCES etapes(id),
+  citoyen_id       INT REFERENCES citoyens(id),
+  date_creation    TIMESTAMP DEFAULT NOW()
+)
+
+-- Table : etapes (données fixes)
+etapes (
+  id               SERIAL PRIMARY KEY,
+  nom_etape        VARCHAR(80),         -- ex: "Vérification Police"
+  ordre            INT UNIQUE           -- 0, 1, 2, 3
+)
+
+-- Table : historique_statuts (journal horodaté)
+historique_statuts (
+  id               SERIAL PRIMARY KEY,
+  dossier_id       INT REFERENCES dossiers(id),
+  etape_id         INT REFERENCES etapes(id),
+  agent_id         INT REFERENCES agents(id),
+  date_action      TIMESTAMP DEFAULT NOW()  -- horodatage automatique
+)
+
+-- Table : agents
+agents (
+  id               SERIAL PRIMARY KEY,
+  nom              VARCHAR(100),
+  email            VARCHAR(100) UNIQUE,
+  password         VARCHAR(255),         -- hashé (bcrypt)
+  role             VARCHAR(50),          -- guichet | police | signature | impression | admin
+  etape_autorisee  INT REFERENCES etapes(id)
+)</code></pre>
+
+        <div class="alerte-info">
+          <strong>Colonne clé :</strong>
+          La table <code>historique_statuts</code> est le journal
+          de bord du système. Elle enregistre <strong>qui</strong>
+          a fait <strong>quoi</strong> et <strong>quand</strong>,
+          de façon inaltérable. C'est le fondement de la traçabilité.
+        </div>
+
+        <!-- SIGNALER UN BUG -->
+        <h2 id="signaler-bug">Signaler un bug ou un problème</h2>
+
+        <p>Si vous rencontrez un problème, suivez ces étapes :</p>
+        <ol>
+          <li>
+            Vérifiez que le problème n'a pas déjà été documenté
+            dans cette page
+          </li><br>
+          <li>
+            Notez précisément l'action qui a causé le problème
+            et le message d'erreur affiché
+          </li><br>
+          <li>
+            Joignez une capture d'écran si possible
+          </li><br>
+          <li>
+            Contactez l'équipe de développement avec ces informations
+          </li><br>
+        </ol>
+
+        <h4>Problèmes courants et solutions</h4>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Problème</th>
+              <th>Cause probable</th>
+              <th>Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Erreur de connexion à la base de données</td>
+              <td>Fichier <code>.env</code> mal configuré</td>
+              <td>
+                Vérifier <code>DB_USERNAME</code>,
+                <code>DB_PASSWORD</code> et <code>DB_DATABASE</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Page blanche après lancement</td>
+              <td>Migration non exécutée</td>
+              <td>Lancer <code>php artisan migrate</code></td>
+            </tr>
+            <tr>
+              <td>QR Code non reconnu au scan</td>
+              <td>Token expiré ou corrompu</td>
+              <td>Régénérer le QR Code depuis l'interface admin</td>
+            </tr>
+            <tr>
+              <td>SMS non reçu</td>
+              <td>Clé API SMS non configurée</td>
+              <td>
+                Renseigner <code>SMS_API_KEY</code> dans
+                le fichier <code>.env</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- AMÉLIORATIONS -->
+        <h2 id="ameliorations">Améliorations prévues (Roadmap)</h2>
+
+        <ul style="line-height:2.2;">
+          <li>
+            &#128241; <strong>Application mobile</strong> pour les agents
+            (scan QR Code depuis smartphone)
+          </li>
+          <li>
+            &#127758; <strong>Multi-centres</strong> : gestion de
+            plusieurs centres de délivrance simultanément
+          </li>
+          <li>
+            &#128204; <strong>Carte interactive</strong> de suivi
+            géographique du dossier
+          </li>
+          <li>
+            &#127381; <strong>Notifications push</strong> en complément
+            des SMS
+          </li>
+          <li>
+            &#128083; <strong>Export PDF</strong> du récépissé officiel
+            avec QR Code intégré
+          </li>
+          <li>
+            &#128200; <strong>Rapports automatiques</strong> hebdomadaires
+            pour la direction
+          </li>
+        </ul>
+
+        <!-- TÉLÉCHARGEMENT -->
+        <h2 id="telechargement">&#11015; Télécharger le projet</h2>
+        <p>
+          Téléchargez l'intégralité du code source pour l'étudier,
+          le tester ou y contribuer :
+        </p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div style="background:#fff; border:1px solid #dee2e6;
+              border-radius:10px; padding:24px; text-align:center;">
+              <div style="font-size:48px; margin-bottom:12px;">&#128230;</div>
+              <h4 style="margin-bottom:6px;">Code Source Complet</h4>
+              <p style="color:#666; font-size:13px; margin-bottom:16px;">
+                Archive ZIP contenant tous les fichiers du projet,
+                migrations, vues et documentation.
+              </p>
+              <a href="telechargement.html" class="btn btn-vert"
+                 style="width:100%;">
+                &#11015; Télécharger (.zip)
+              </a>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="alerte-info" style="margin-top:0;">
+              <strong>Contenu de l'archive :</strong>
+              <ul style="margin-top:8px; padding-left:18px;">
+                <li>Code source Laravel complet</li>
+                <li>Fichier <code>.env.example</code></li>
+                <li>Scripts de migration PostgreSQL</li>
+                <li>Données de test (<code>db:seed</code>)</li>
+                <li>Cette documentation en HTML</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pages">
+          <a href="utilisation.html">&larr; Utilisation</a>
+          <a href="index.html" class="suivant">&#127968; Retour à l'accueil</a>
+        </div>
+
+      </div><!-- fin col-md-9 -->
+    </div><!-- fin row -->
+  </div><!-- fin container -->
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <img src="images/ChatGPT Image 5 mai 2026, 10_15_10.png" alt="e-Passeport Tracker"><br>
+          <p><em>Chaque étape compte, chaque dossier est tracé.</em></p>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Documentation</p>
+          <ul style="list-style:none; padding:0;">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="installation.html">Installation</a></li>
+            <li><a href="utilisation.html">Utilisation</a></li>
+            <li><a href="contribution.html">Contribution</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="footer-titre">Téléchargements</p>
+          <ul style="list-style:none; padding:0;">
+            <li><a href="telechargement.html">&#11015; Code source (.zip)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 e-Passeport Tracker &mdash;
+        <i>AJOGE ENTREPRISE</i> &mdash; Projet  Licence 1 Analyse
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
